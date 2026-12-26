@@ -1,0 +1,8 @@
+dist/
+node_modules/
+.astro/
+.playwright-mcp/
+src/data/
+bun.lock
+package-lock.json
+public/
