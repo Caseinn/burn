@@ -9,7 +9,6 @@ import type {
   UsageSnapshot,
 } from '../types/usage';
 import { getDashboardView } from './usage';
-import { readFilterState } from './url-state';
 
 const DEFAULT_PATHNAME = 'usage.json';
 const SNAPSHOT_TTL_MS = 60 * 1000;
@@ -78,20 +77,4 @@ export async function loadDashboardResponse(
   const snapshot = await readSnapshot();
   const view = getCachedView(snapshot, filters.range, filters.granularity);
   return { generatedAt: snapshot.meta.generatedAt, view };
-}
-
-/**
- * Loads the dashboard response for a URL query string, returning null when the snapshot is unavailable.
- *
- * @param search - URL query string, with or without a leading question mark.
- * @returns Dashboard response, or null when the snapshot cannot be loaded.
- */
-export async function loadDashboardResponseFromSearch(
-  search: string,
-): Promise<DashboardResponse | null> {
-  try {
-    return await loadDashboardResponse(readFilterState(search));
-  } catch {
-    return null;
-  }
 }
