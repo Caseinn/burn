@@ -1,5 +1,6 @@
 ---
 import type { SeoData } from '@/types/seo';
+import { SITE_AUTHOR_SITE } from '@/lib/seo';
 
 interface SeoHeadProps {
   seo: SeoData;
@@ -14,6 +15,7 @@ const googlebot = seo.robots ?? 'index, follow, max-image-preview:large';
 <meta name="description" content={seo.description} />
 <meta name="author" content={seo.author} />
 <link rel="canonical" href={seo.canonicalUrl} />
+<link rel="me" href={SITE_AUTHOR_SITE} />
 <meta name="robots" content={robots} />
 <meta name="googlebot" content={googlebot} />
 <meta name="color-scheme" content="light dark" />

@@ -21,6 +21,11 @@ export const SITE_HANDLE = 'Caseinn';
 export const SITE_AUTHOR_URL = 'https://github.com/Caseinn';
 
 /**
+ * Personal site URL for the author.
+ */
+export const SITE_AUTHOR_SITE = 'https://ditorifki.my.id';
+
+/**
  * Short tagline used across metadata, previews, and documentation.
  */
 export const SITE_TAGLINE = 'See where your tokens burn.';
@@ -104,7 +109,7 @@ export function createSeoData(site: URL | undefined, pathname = '/'): SeoData {
       name: SITE_AUTHOR,
       alternateName: SITE_HANDLE,
       url: SITE_AUTHOR_URL,
-      sameAs: [SITE_AUTHOR_URL],
+      sameAs: [SITE_AUTHOR_URL, SITE_AUTHOR_SITE],
     },
     creator: {
       '@type': 'Person',
