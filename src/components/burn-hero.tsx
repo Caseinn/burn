@@ -1,0 +1,95 @@
+import { ArrowDownRight, ArrowUpRight, Moon, Sun } from '@phosphor-icons/react';
+import { Button } from '@/components/ui/button';
+import { useCountUp } from '@/hooks/use-count-up';
+import { formatInteger, formatTokensCompact, formatUsd } from '@/lib/format';
+import { getRangeLabel } from '@/lib/usage';
+import { cn } from '@/lib/utils';
+import type { Theme, ThemeOrigin } from '@/types/theme';
+import type { RangeKey, UsageTotals } from '@/types/usage';
+import { RangeFilter } from './range-filter';
+
+interface BurnHeroProps {
+  totals: UsageTotals;
+  range: RangeKey;
+  onRangeChange: (range: RangeKey) => void;
+  recentTokenDelta: number | null;
+  theme: Theme;
+  onToggleTheme: (origin: ThemeOrigin) => void;
+}
+
+export function BurnHero({
+  totals,
+  range,
+  onRangeChange,
+  recentTokenDelta,
+  theme,
+  onToggleTheme,
+}: BurnHeroProps) {
+  const totalTokens = totals.promptTokens + totals.completionTokens;
+  const animatedTokens = useCountUp(totalTokens);
+  const isDown = recentTokenDelta !== null && recentTokenDelta < 0;
+  const isUp = recentTokenDelta !== null && recentTokenDelta > 0;
+  const nextTheme = theme === 'dark' ? 'light' : 'dark';
+  const signedDelta =
+    recentTokenDelta === null
+      ? ''
+      : `${recentTokenDelta > 0 ? '+' : recentTokenDelta < 0 ? '-' : ''}${formatTokensCompact(Math.abs(recentTokenDelta))}`;
+
+  return (
+    <section className="pt-6 sm:pt-9">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="font-mono text-[11px] tracking-[0.2em] text-muted-foreground uppercase">
+          Burn · {getRangeLabel(range)}
+        </div>
+        <div className="flex items-center gap-2">
+          <RangeFilter range={range} onRangeChange={onRangeChange} />
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon-sm"
+            onClick={(event) => onToggleTheme({ x: event.clientX, y: event.clientY })}
+            aria-label={`Switch to ${nextTheme} theme`}
+            className="border border-border/70 bg-card"
+          >
+            {theme === 'dark' ? (
+              <Sun size={15} aria-hidden="true" />
+            ) : (
+              <Moon size={15} aria-hidden="true" />
+            )}
+          </Button>
+        </div>
+      </div>
+
+      <div className="mt-4 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+        <span className="font-mono text-[clamp(2.65rem,10vw,9rem)] leading-[0.88] font-medium tracking-[-0.07em] text-foreground">
+          {formatInteger(animatedTokens)}
+        </span>
+        <span className="font-mono text-xs text-muted-foreground">tokens</span>
+      </div>
+      <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-xs text-muted-foreground">
+        <span className="font-medium text-foreground">{formatUsd(totals.cost)}</span>
+        <span className="h-3 w-px bg-border" aria-hidden="true" />
+        {recentTokenDelta !== null ? (
+          <span
+            className={cn(
+              'inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px]',
+              isDown
+                ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-300'
+                : isUp
+                  ? 'bg-primary/12 text-primary'
+                  : 'bg-muted text-muted-foreground',
+            )}
+          >
+            {isDown ? (
+              <ArrowDownRight size={12} aria-hidden="true" />
+            ) : (
+              <ArrowUpRight size={12} aria-hidden="true" />
+            )}
+            {signedDelta}
+          </span>
+        ) : null}
+        <span>tokens last 7 days</span>
+      </div>
+    </section>
+  );
+}
