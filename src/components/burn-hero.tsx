@@ -38,8 +38,13 @@ export function BurnHero({
   return (
     <section className="pt-6 sm:pt-9">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="font-mono text-[11px] tracking-[0.2em] text-muted-foreground uppercase">
-          Burn · {getRangeLabel(range)}
+        <div className="space-y-0.5">
+          <h1 className="font-display text-base font-medium tracking-tight text-foreground">
+            AI token usage dashboard
+          </h1>
+          <div className="font-mono text-[11px] tracking-[0.2em] text-muted-foreground uppercase">
+            Burn · {getRangeLabel(range)}
+          </div>
         </div>
         <div className="flex items-center gap-2">
           <RangeFilter range={range} onRangeChange={onRangeChange} />

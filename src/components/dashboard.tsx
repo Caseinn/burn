@@ -8,7 +8,13 @@ import { ModelsCard } from './models-card';
 import { RhythmCard } from './rhythm-card';
 import { TrendCard } from './trend-card';
 
-export default function Dashboard() {
+import type { DashboardResponse } from '@/types/usage';
+
+interface DashboardProps {
+  initialResponse?: DashboardResponse | null;
+}
+
+export default function Dashboard({ initialResponse = null }: DashboardProps) {
   const { theme, toggleTheme } = useTheme();
   const {
     range,
@@ -21,7 +27,7 @@ export default function Dashboard() {
     isFetching,
     error,
     retry,
-  } = useDashboard();
+  } = useDashboard(initialResponse);
 
   if (!view || !generatedAt) {
     if (status === 'error') {

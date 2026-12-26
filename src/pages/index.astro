@@ -4,10 +4,12 @@ import '../styles/global.css';
 import Dashboard from '../components/dashboard';
 import SeoHead from '../components/seo-head.astro';
 import { createSeoData } from '../lib/seo';
+import { loadDashboardResponseFromSearch } from '../lib/usage-snapshot';
 
-export const prerender = true;
+export const prerender = false;
 
 const seo = createSeoData(Astro.site, Astro.url.pathname);
+const initialResponse = await loadDashboardResponseFromSearch(Astro.url.search);
 ---
 
 <!doctype html>
@@ -16,9 +18,10 @@ const seo = createSeoData(Astro.site, Astro.url.pathname);
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
+    <script is:inline src="/theme-init.js"></script>
     <SeoHead seo={seo} />
   </head>
   <body>
-    <Dashboard client:only="react" />
+    <Dashboard client:load initialResponse={initialResponse} />
   </body>
 </html>

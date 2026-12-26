@@ -28,7 +28,7 @@ export const SITE_TAGLINE = 'See where your tokens burn.';
 /**
  * Page title shown in browser tabs and search results.
  */
-export const SITE_TITLE = `Burn · ${SITE_TAGLINE}`;
+export const SITE_TITLE = `Burn · AI token usage dashboard — ${SITE_TAGLINE.toLowerCase()}`;
 
 /**
  * Description summarizing the dashboard for search and social previews.
@@ -48,7 +48,7 @@ export const OG_IMAGE_PATH = '/og-image.png';
 
 const OG_IMAGE_WIDTH = 1200;
 const OG_IMAGE_HEIGHT = 630;
-const OG_IMAGE_ALT = 'Burn — See where your tokens burn';
+const OG_IMAGE_ALT = 'Burn — AI token usage dashboard';
 const LANGUAGE = 'en';
 
 /**

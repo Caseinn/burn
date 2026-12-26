@@ -32,19 +32,40 @@ function buildUsageApiUrl(filters: DashboardFilterState): string {
   return `/api/usage?${params.toString()}`;
 }
 
+function filtersFromResponse(response: DashboardResponse | null): DashboardFilterState {
+  if (response) {
+    return {
+      range: response.view.range,
+      granularity: response.view.granularity,
+    };
+  }
+  return readInitialFilters();
+}
+
+function createInitialCache(response: DashboardResponse | null): Map<string, DashboardResponse> {
+  const cache = new Map<string, DashboardResponse>();
+  if (response) {
+    cache.set(`${response.view.range}:${response.view.granularity}`, response);
+  }
+  return cache;
+}
+
 /**
  * State and computed view for the burn dashboard controls, synced with URL params.
  *
+ * @param initialResponse - Server-rendered dashboard payload used as the first view.
  * @returns Current filters, setters, computed dashboard view, and request status.
  */
-export function useDashboard(): DashboardState {
-  const [filters, setFilters] = useState<DashboardFilterState>(readInitialFilters);
-  const [response, setResponse] = useState<DashboardResponse | null>(null);
-  const [status, setStatus] = useState<DashboardStatus>('loading');
+export function useDashboard(initialResponse: DashboardResponse | null = null): DashboardState {
+  const [filters, setFilters] = useState<DashboardFilterState>(() =>
+    filtersFromResponse(initialResponse),
+  );
+  const [response, setResponse] = useState<DashboardResponse | null>(initialResponse);
+  const [status, setStatus] = useState<DashboardStatus>(initialResponse ? 'ready' : 'loading');
   const [isFetching, setIsFetching] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [requestKey, setRequestKey] = useState(0);
-  const cacheRef = useRef<Map<string, DashboardResponse>>(new Map());
+  const cacheRef = useRef<Map<string, DashboardResponse>>(createInitialCache(initialResponse));
   const { range, granularity } = filters;
 
   const setRange = (next: RangeKey): void => {

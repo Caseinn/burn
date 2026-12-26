@@ -18,6 +18,7 @@ export function DashboardLoading() {
       aria-label="Loading usage snapshot"
       className="mx-auto flex w-full max-w-7xl flex-col gap-4 px-4 pb-5 sm:px-6 lg:px-8 lg:pb-7"
     >
+      <h1 className="sr-only">AI token usage dashboard</h1>
       <div role="status" aria-live="polite" className="sr-only">
         Loading usage snapshot...
       </div>
