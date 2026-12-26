@@ -40,7 +40,7 @@ export function BurnHero({
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="space-y-0.5">
           <h1 className="font-display text-base font-medium tracking-tight text-foreground">
-            AI token usage dashboard
+            See Where Your AI Tokens Burn
           </h1>
           <div className="font-mono text-[11px] tracking-[0.2em] text-muted-foreground uppercase">
             Burn · {getRangeLabel(range)}
