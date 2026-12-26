@@ -135,3 +135,7 @@ Build one source of truth for AI usage across every machine and coding agent:
 - Normalize it into one deduplicated event table so repeated imports stay clean.
 - Keep local data and an optional cloud copy, with automatic syncing.
 - Drive the dashboard and spend analytics from that same data.
+
+## License
+
+MIT — see [LICENSE](LICENSE).
