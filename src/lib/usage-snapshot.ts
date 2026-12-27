@@ -13,6 +13,12 @@ import { getDashboardView } from './usage';
 const DEFAULT_PATHNAME = 'usage.json';
 const SNAPSHOT_TTL_MS = 60 * 1000;
 
+function readEnv(name: string): string | undefined {
+  const runtimeEnv = process.env as Record<string, string | undefined>;
+  const viteEnv = import.meta.env as Record<string, string | undefined>;
+  return runtimeEnv[name] || viteEnv[name];
+}
+
 type SnapshotCache = {
   snapshot: UsageSnapshot;
   expiresAt: number;
@@ -32,8 +38,13 @@ async function readSnapshot(): Promise<UsageSnapshot> {
     return snapshotCache.snapshot;
   }
 
-  const pathname = process.env.BLOB_USAGE_PATHNAME || DEFAULT_PATHNAME;
-  const result = await get(pathname, { access: 'private', useCache: true });
+  const pathname = readEnv('BLOB_USAGE_PATHNAME') || DEFAULT_PATHNAME;
+  const token = readEnv('BLOB_READ_WRITE_TOKEN');
+  const result = await get(pathname, {
+    access: 'private',
+    useCache: true,
+    ...(token ? { token } : {}),
+  });
   if (!result || result.statusCode !== 200) {
     throw new Error('Usage snapshot not found');
   }
