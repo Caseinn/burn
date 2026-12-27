@@ -9,7 +9,6 @@ import type {
   UsageDay,
   UsageSnapshot,
   UsageTotals,
-  ModelUsage,
   TrendPoint,
 } from '@/types/usage';
 

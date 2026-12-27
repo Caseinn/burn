@@ -3,7 +3,8 @@ import type { SeoHeadProps } from '@/types/seo';
 import { SITE_AUTHOR_SITE } from '@/lib/seo';
 
 const { seo }: SeoHeadProps = Astro.props;
-const robots = seo.robots ?? 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
+const robots =
+  seo.robots ?? 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
 const googlebot = seo.robots ?? 'index, follow, max-image-preview:large';
 ---
 

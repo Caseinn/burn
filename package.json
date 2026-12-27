@@ -14,8 +14,10 @@
     "astro": "astro",
     "data": "bun scripts/export-usage.ts",
     "sync": "bun scripts/sync-usage.ts",
-    "format": "prettier --write \"src/**/*.{ts,tsx,css,json}\" \"scripts/**/*.ts\" \"*.{mjs,json}\"",
-    "format:check": "prettier --check \"src/**/*.{ts,tsx,css,json}\" \"scripts/**/*.ts\" \"*.{mjs,json}\""
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write \"src/**/*.{astro,ts,tsx,css,json}\" \"scripts/**/*.ts\" \"*.{mjs,json}\"",
+    "format:check": "prettier --check \"src/**/*.{astro,ts,tsx,css,json}\" \"scripts/**/*.ts\" \"*.{mjs,json}\""
   },
   "dependencies": {
     "@astrojs/react": "^7.1.11",
@@ -34,11 +36,18 @@
     "tw-animate-css": "^1.5.0"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "@tailwindcss/vite": "^4.3.5",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vercel/blob": "^3.0.1",
+    "eslint": "^10.17.0",
+    "eslint-plugin-astro": "^3.2.3",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.1",
     "prettier": "^3.10.3",
-    "tailwindcss": "^4.3.5"
+    "prettier-plugin-astro": "^1.1.2",
+    "tailwindcss": "^4.3.5",
+    "typescript-eslint": "^8.77.0"
   }
 }
