@@ -1,16 +1,16 @@
 ---
-import type { SeoData } from '@/types/seo';
+import type { SeoHeadProps } from '@/types/seo';
 import { SITE_AUTHOR_SITE } from '@/lib/seo';
-
-interface SeoHeadProps {
-  seo: SeoData;
-}
 
 const { seo }: SeoHeadProps = Astro.props;
 const robots = seo.robots ?? 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
 const googlebot = seo.robots ?? 'index, follow, max-image-preview:large';
 ---
 
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="generator" content={Astro.generator} />
+<script is:inline src="/theme-init.js"></script>
 <title>{seo.title}</title>
 <meta name="description" content={seo.description} />
 <meta name="author" content={seo.author} />

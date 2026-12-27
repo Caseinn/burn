@@ -1,9 +1,5 @@
 import { formatWibTimestamp } from '@/lib/format';
-
-interface DashboardFooterProps {
-  generatedAt: string;
-  isFetching: boolean;
-}
+import type { DashboardFooterProps } from '@/types/dashboard';
 
 export function DashboardFooter({ generatedAt, isFetching }: DashboardFooterProps) {
   return (

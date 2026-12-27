@@ -1,35 +1,23 @@
 import { useState } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { formatHour, formatInteger, formatTokensCompact } from '@/lib/format';
-import { getHeatRatio, getRangeLabel, getRhythmPeak, WEEKDAY_LABELS } from '@/lib/usage';
+import {
+  getRhythmActiveLabel,
+  getRhythmCellColor,
+  getRhythmCellDetail,
+  getRhythmSummary,
+} from '@/lib/dashboard';
+import { getRangeLabel, getRhythmPeak, WEEKDAY_LABELS } from '@/lib/usage';
 import { cn } from '@/lib/utils';
-import type { DashboardView } from '@/types/usage';
-
-interface RhythmCardProps {
-  view: DashboardView;
-}
-
-interface CellRef {
-  weekday: number;
-  hour: number;
-}
+import type { RhythmCardProps, RhythmCellRef } from '@/types/dashboard';
 
 export function RhythmCard({ view }: RhythmCardProps) {
-  const [hovered, setHovered] = useState<CellRef | null>(null);
+  const [hovered, setHovered] = useState<RhythmCellRef | null>(null);
   const grid = view.rhythm;
   const peak = getRhythmPeak(grid);
   const maxTokens = peak?.cell.tokens ?? 0;
-
   const activeCell = hovered ? grid[hovered.weekday][hovered.hour] : peak?.cell;
-  const activeLabel = hovered
-    ? `${WEEKDAY_LABELS[hovered.weekday]} ${formatHour(hovered.hour)} WIB`
-    : peak
-      ? `Peak · ${WEEKDAY_LABELS[peak.weekday]} ${formatHour(peak.hour)} WIB`
-      : 'No usage recorded';
-
-  const summary = peak
-    ? `Average token usage heatmap by weekday and WIB hour over the ${getRangeLabel(view.range)} range. Peak ${WEEKDAY_LABELS[peak.weekday]} ${formatHour(peak.hour)} WIB at ${formatTokensCompact(peak.cell.tokens)} tokens average.`
-    : `Average token usage heatmap by weekday and WIB hour over the ${getRangeLabel(view.range)} range. No usage recorded.`;
+  const activeLabel = getRhythmActiveLabel(hovered, peak);
+  const summary = getRhythmSummary(view, peak);
 
   return (
     <Card className="xl:col-span-6">
@@ -45,9 +33,7 @@ export function RhythmCard({ view }: RhythmCardProps) {
             {activeLabel}
           </div>
           <div className="mt-0.5 font-mono text-xs font-medium">
-            {activeCell && activeCell.tokens > 0
-              ? `avg ${formatTokensCompact(activeCell.tokens)} tokens · ${formatInteger(activeCell.requests)} calls`
-              : '—'}
+            {getRhythmCellDetail(activeCell)}
           </div>
         </div>
       </CardHeader>
@@ -81,8 +67,6 @@ export function RhythmCard({ view }: RhythmCardProps) {
                     {WEEKDAY_LABELS[weekday]}
                   </span>
                   {hours.map((cell, hour) => {
-                    const ratio = getHeatRatio(cell.tokens, maxTokens);
-                    const alpha = cell.tokens > 0 ? 0.1 + 0.9 * Math.pow(ratio, 0.55) : 0;
                     const isHovered = hovered?.weekday === weekday && hovered?.hour === hour;
                     return (
                       <div
@@ -95,9 +79,7 @@ export function RhythmCard({ view }: RhythmCardProps) {
                         )}
                         style={
                           cell.tokens > 0
-                            ? {
-                                backgroundColor: `color-mix(in oklab, var(--chart-1) ${Math.round(alpha * 100)}%, transparent)`,
-                              }
+                            ? { backgroundColor: getRhythmCellColor(cell.tokens, maxTokens) }
                             : undefined
                         }
                       />

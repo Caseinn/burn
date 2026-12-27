@@ -1,4 +1,4 @@
-import { SITE_DESCRIPTION, buildAbsoluteUrl } from './seo';
+import { SITE_DESCRIPTION, buildAbsoluteUrl, resolveSiteOrigin } from './seo';
 
 /**
  * Builds the llms.txt markdown document describing the dashboard for AI agents.
@@ -49,4 +49,17 @@ export function buildLlmsTxt(origin: string): string {
     '',
   ];
   return lines.join('\n');
+}
+
+/**
+ * Builds the llms.txt response for the configured site origin.
+ *
+ * @param site - Configured Astro site URL, if any.
+ * @returns Markdown response containing the llms.txt document.
+ */
+export function createLlmsTxtResponse(site: URL | undefined): Response {
+  const origin = resolveSiteOrigin(site);
+  return new Response(buildLlmsTxt(origin), {
+    headers: { 'Content-Type': 'text/markdown; charset=utf-8' },
+  });
 }

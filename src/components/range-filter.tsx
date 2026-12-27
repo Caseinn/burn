@@ -1,12 +1,7 @@
 import { Button } from '@/components/ui/button';
 import { RANGE_OPTIONS } from '@/lib/usage';
 import { cn } from '@/lib/utils';
-import type { RangeKey } from '@/types/usage';
-
-interface RangeFilterProps {
-  range: RangeKey;
-  onRangeChange: (range: RangeKey) => void;
-}
+import type { RangeFilterProps } from '@/types/dashboard';
 
 export function RangeFilter({ range, onRangeChange }: RangeFilterProps) {
   return (

@@ -8,15 +8,12 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { formatInteger, formatPercent, formatTokensCompact } from '@/lib/format';
+import { getFeaturedModels } from '@/lib/dashboard';
 import { getRangeLabel } from '@/lib/usage';
-import type { DashboardView } from '@/types/usage';
-
-interface ModelsCardProps {
-  view: DashboardView;
-}
+import type { ModelsCardProps } from '@/types/dashboard';
 
 export function ModelsCard({ view }: ModelsCardProps) {
-  const models = view.models.slice(0, 5);
+  const models = getFeaturedModels(view.models);
 
   return (
     <Card className="xl:col-span-6">

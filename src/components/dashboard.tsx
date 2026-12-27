@@ -8,13 +8,9 @@ import { ModelsCard } from './models-card';
 import { RhythmCard } from './rhythm-card';
 import { TrendCard } from './trend-card';
 
-import type { DashboardResponse } from '@/types/usage';
+import type { DashboardProps } from '@/types/dashboard';
 
-interface DashboardProps {
-  initialResponse?: DashboardResponse | null;
-}
-
-export default function Dashboard({ initialResponse = null }: DashboardProps) {
+export function Dashboard({ initialResponse = null }: DashboardProps) {
   const { theme, toggleTheme } = useTheme();
   const {
     range,

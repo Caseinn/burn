@@ -1,21 +1,17 @@
 import { ArrowDownRight, ArrowUpRight, Moon, Sun } from '@phosphor-icons/react';
 import { Button } from '@/components/ui/button';
 import { useCountUp } from '@/hooks/use-count-up';
-import { formatInteger, formatTokensCompact, formatUsd } from '@/lib/format';
+import {
+  getNextTheme,
+  getSignedTokenDelta,
+  getTokenDeltaDirection,
+  getTotalTokens,
+} from '@/lib/dashboard';
+import { formatInteger, formatUsd } from '@/lib/format';
 import { getRangeLabel } from '@/lib/usage';
 import { cn } from '@/lib/utils';
-import type { Theme, ThemeOrigin } from '@/types/theme';
-import type { RangeKey, UsageTotals } from '@/types/usage';
+import type { BurnHeroProps } from '@/types/dashboard';
 import { RangeFilter } from './range-filter';
-
-interface BurnHeroProps {
-  totals: UsageTotals;
-  range: RangeKey;
-  onRangeChange: (range: RangeKey) => void;
-  recentTokenDelta: number | null;
-  theme: Theme;
-  onToggleTheme: (origin: ThemeOrigin) => void;
-}
 
 export function BurnHero({
   totals,
@@ -25,15 +21,13 @@ export function BurnHero({
   theme,
   onToggleTheme,
 }: BurnHeroProps) {
-  const totalTokens = totals.promptTokens + totals.completionTokens;
+  const totalTokens = getTotalTokens(totals);
   const animatedTokens = useCountUp(totalTokens);
-  const isDown = recentTokenDelta !== null && recentTokenDelta < 0;
-  const isUp = recentTokenDelta !== null && recentTokenDelta > 0;
-  const nextTheme = theme === 'dark' ? 'light' : 'dark';
-  const signedDelta =
-    recentTokenDelta === null
-      ? ''
-      : `${recentTokenDelta > 0 ? '+' : recentTokenDelta < 0 ? '-' : ''}${formatTokensCompact(Math.abs(recentTokenDelta))}`;
+  const deltaDirection = getTokenDeltaDirection(recentTokenDelta);
+  const isDown = deltaDirection === 'down';
+  const isUp = deltaDirection === 'up';
+  const nextTheme = getNextTheme(theme);
+  const signedDelta = getSignedTokenDelta(recentTokenDelta);
 
   return (
     <section className="pt-6 sm:pt-9">

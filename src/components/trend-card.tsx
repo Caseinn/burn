@@ -7,7 +7,6 @@ import {
   XAxis,
   YAxis,
   type BarShapeProps,
-  type TooltipContentProps,
 } from 'recharts';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -16,8 +15,15 @@ import {
   ChartLegend,
   ChartLegendContent,
   ChartTooltip,
-  type ChartConfig,
 } from '@/components/ui/chart';
+import {
+  buildTrendChartConfig,
+  getTrendActiveIndex,
+  getTrendChartSummary,
+  getTrendProviderBreakdown,
+  isTrendEmpty,
+  updateTrendActiveIndex,
+} from '@/lib/dashboard';
 import {
   formatDayLong,
   formatDayShort,
@@ -29,22 +35,9 @@ import {
 } from '@/lib/format';
 import { GRANULARITY_OPTIONS, getRangeLabel } from '@/lib/usage';
 import { cn } from '@/lib/utils';
-import type { DashboardView, Granularity, ProviderRow, TrendPoint } from '@/types/usage';
-
-interface TrendCardProps {
-  view: DashboardView;
-  granularity: Granularity;
-  onGranularityChange: (granularity: Granularity) => void;
-}
-
-type TrendTooltipProps = TooltipContentProps & {
-  providers: ProviderRow[];
-  isMonthly: boolean;
-};
-
-type TrendBarShapeProps = BarShapeProps & {
-  activeIndex: number | null;
-};
+import type { ChartConfig } from '@/types/chart';
+import type { TrendBarShapeProps, TrendCardProps, TrendTooltipProps } from '@/types/dashboard';
+import type { TrendPoint } from '@/types/usage';
 
 function TrendBarShape({
   activeIndex,
@@ -82,14 +75,7 @@ function TrendTooltip({ active, payload, label, providers, isMonthly }: TrendToo
   const total = Number(row.total ?? 0);
   const totalTokens = Number(row.tokens ?? 0);
   if (total === 0 && totalTokens === 0) return null;
-  const breakdown = providers
-    .map((provider) => ({
-      ...provider,
-      value: Number(row[provider.id] ?? 0),
-      tokens: Number(row[`${provider.id}__tokens`] ?? 0),
-    }))
-    .filter((provider) => provider.value > 0 || provider.tokens > 0)
-    .sort((a, b) => b.tokens - a.tokens || b.value - a.value);
+  const breakdown = getTrendProviderBreakdown(row, providers);
 
   return (
     <div className="pointer-events-none min-w-72 rounded-lg border border-border bg-popover px-3 py-2.5 text-xs shadow-xl animate-in fade-in-0 zoom-in-95 duration-150">
@@ -144,33 +130,19 @@ function TrendTooltip({ active, payload, label, providers, isMonthly }: TrendToo
 
 export function TrendCard({ view, granularity, onGranularityChange }: TrendCardProps) {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
-  const config: ChartConfig = Object.fromEntries(
-    view.providers.map((provider) => [
-      `${provider.id}__tokens`,
-      { label: provider.label, color: provider.color },
-    ]),
-  );
+  const config: ChartConfig = buildTrendChartConfig(view.providers);
   const isMonthly = view.granularity === 'monthly';
   const pointCount = view.trend.length;
-  const totalTokens = view.totals.promptTokens + view.totals.completionTokens;
-  const isEmpty = view.totals.requests === 0;
-  const chartSummary = `${isMonthly ? 'Monthly' : 'Daily'} token usage by provider over ${getRangeLabel(view.range)}. Total ${formatTokensCompact(totalTokens)} tokens across ${view.totals.requests.toLocaleString()} requests.`;
+  const isEmpty = isTrendEmpty(view);
+  const chartSummary = getTrendChartSummary(view);
 
   useEffect(() => {
     setActiveIndex(null);
   }, [view.range, granularity]);
 
   const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>): void => {
-    if (pointCount === 0) return;
-    if (event.key === 'ArrowRight') {
-      setActiveIndex((current) => (current === null ? 0 : (current + 1) % pointCount));
-    } else if (event.key === 'ArrowLeft') {
-      setActiveIndex((current) =>
-        current === null ? pointCount - 1 : (current - 1 + pointCount) % pointCount,
-      );
-    } else if (event.key === 'Enter') {
-      setActiveIndex((current) => (current === null ? 0 : null));
-    }
+    const nextIndex = updateTrendActiveIndex(event.key, pointCount, activeIndex);
+    if (nextIndex !== undefined) setActiveIndex(nextIndex);
   };
 
   return (
@@ -225,10 +197,8 @@ export function TrendCard({ view, granularity, onGranularityChange }: TrendCardP
               desc={chartSummary}
               aria-label={chartSummary}
               onMouseMove={(state) => {
-                const index = state.activeTooltipIndex;
-                if (index === undefined || index === null) return;
-                const numericIndex = Number(index);
-                if (Number.isFinite(numericIndex)) setActiveIndex(numericIndex);
+                const numericIndex = getTrendActiveIndex(state.activeTooltipIndex);
+                if (numericIndex !== null) setActiveIndex(numericIndex);
               }}
               onMouseLeave={() => setActiveIndex(null)}
             >

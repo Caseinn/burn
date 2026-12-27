@@ -190,3 +190,17 @@ export function buildRobotsTxt(sitemapUrl: string): string {
     '\n',
   );
 }
+
+/**
+ * Builds the robots.txt response for the configured site origin.
+ *
+ * @param site - Configured Astro site URL, if any.
+ * @returns Plain-text robots response pointing at the sitemap.
+ */
+export function createRobotsResponse(site: URL | undefined): Response {
+  const origin = resolveSiteOrigin(site);
+  const sitemapUrl = buildAbsoluteUrl(origin, '/sitemap-index.xml');
+  return new Response(buildRobotsTxt(sitemapUrl), {
+    headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+  });
+}

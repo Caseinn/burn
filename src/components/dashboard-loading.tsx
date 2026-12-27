@@ -1,9 +1,6 @@
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
-
-interface BarProps {
-  className: string;
-}
+import type { BarProps } from '@/types/dashboard';
 
 function Bar({ className }: BarProps) {
   return <div className={cn('rounded bg-muted', className)} />;

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { DASHBOARD_ERROR_MESSAGE } from '@/lib/dashboard';
 import {
   DEFAULT_GRANULARITY,
   DEFAULT_RANGE,
@@ -14,8 +15,6 @@ import type {
   Granularity,
   RangeKey,
 } from '@/types/usage';
-
-const ERROR_MESSAGE = 'Could not load usage data. Check the snapshot sync and try again.';
 
 function readInitialFilters(): DashboardFilterState {
   if (typeof window === 'undefined') {
@@ -127,7 +126,7 @@ export function useDashboard(initialResponse: DashboardResponse | null = null): 
       } catch {
         if (controller.signal.aborted) return;
         setStatus('error');
-        setError(ERROR_MESSAGE);
+        setError(DASHBOARD_ERROR_MESSAGE);
       } finally {
         if (!controller.signal.aborted) setIsFetching(false);
       }

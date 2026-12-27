@@ -1,7 +1,7 @@
 ---
 import '@fontsource-variable/inter';
 import '../styles/global.css';
-import Dashboard from '../components/dashboard';
+import { Dashboard } from '../components/dashboard';
 import SeoHead from '../components/seo-head.astro';
 import { createSeoData } from '../lib/seo';
 
@@ -13,10 +13,6 @@ const seo = createSeoData(Astro.site, Astro.url.pathname);
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="generator" content={Astro.generator} />
-    <script is:inline src="/theme-init.js"></script>
     <SeoHead seo={seo} />
   </head>
   <body>

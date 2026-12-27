@@ -14,3 +14,10 @@ export interface SeoData {
   author: string;
   robots?: string;
 }
+
+/**
+ * Props for the SEO head component.
+ */
+export interface SeoHeadProps {
+  seo: SeoData;
+}
