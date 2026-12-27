@@ -18,9 +18,11 @@ import {
 } from '@/components/ui/chart';
 import {
   buildTrendChartConfig,
+  formatTokenBreakdown,
   getTrendActiveIndex,
   getTrendChartSummary,
   getTrendProviderBreakdown,
+  getTrendTokenBreakdown,
   isTrendEmpty,
   updateTrendActiveIndex,
 } from '@/lib/dashboard';
@@ -76,6 +78,7 @@ function TrendTooltip({ active, payload, label, providers, isMonthly }: TrendToo
   const totalTokens = Number(row.tokens ?? 0);
   if (total === 0 && totalTokens === 0) return null;
   const breakdown = getTrendProviderBreakdown(row, providers);
+  const tokenBreakdown = formatTokenBreakdown(getTrendTokenBreakdown(row));
 
   return (
     <div className="pointer-events-none min-w-72 rounded-lg border border-border bg-popover px-3 py-2.5 text-xs shadow-xl animate-in fade-in-0 zoom-in-95 duration-150">
@@ -90,6 +93,7 @@ function TrendTooltip({ active, payload, label, providers, isMonthly }: TrendToo
           {formatUsdPrecise(total)}
         </span>
       </div>
+      <div className="mt-1.5 font-mono text-[10px] text-muted-foreground">{tokenBreakdown}</div>
       <div className="mt-2 grid grid-cols-[1fr_auto_auto_auto] items-center gap-x-3 gap-y-1.5">
         <span className="font-mono text-[9px] tracking-wider text-muted-foreground uppercase">
           Provider

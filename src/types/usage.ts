@@ -116,6 +116,7 @@ export interface UsageTotals {
  */
 export interface ModelRow extends ModelUsage {
   tokens: number;
+  freshTokens: number;
   share: number;
   label: string;
   providerLabel: string;

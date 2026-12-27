@@ -15,6 +15,16 @@ import type {
 export type TokenDeltaDirection = 'down' | 'up' | 'flat';
 
 /**
+ * A single labeled slice of the input/cache/output token split.
+ */
+export interface TokenBreakdownItem {
+  key: 'input' | 'cache' | 'output';
+  label: string;
+  value: number;
+  share: number;
+}
+
+/**
  * Coordinates of a rhythm heatmap cell.
  */
 export interface RhythmCellRef {

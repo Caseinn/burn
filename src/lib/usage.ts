@@ -352,6 +352,7 @@ export function buildModelRows(
         promptTokens: row.promptTokens,
         completionTokens: row.completionTokens,
         cachedTokens: row.cachedTokens,
+        freshTokens: Math.max(row.promptTokens - row.cachedTokens, 0),
         cost: row.cost,
         tokens,
         share: totalTokens > 0 ? tokens / totalTokens : 0,
@@ -368,17 +369,28 @@ function buildProviderPoint(
   const point: TrendPoint = { key };
   let total = 0;
   let totalTokens = 0;
+  let freshTokens = 0;
+  let cachedTokens = 0;
+  let outputTokens = 0;
   for (const provider of providers) {
     const usage = costByProvider[provider.id];
     const value = usage?.cost ?? 0;
     const tokens = (usage?.promptTokens ?? 0) + (usage?.completionTokens ?? 0);
+    const cached = usage?.cachedTokens ?? 0;
+    const fresh = Math.max((usage?.promptTokens ?? 0) - cached, 0);
     point[provider.id] = value;
     point[`${provider.id}__tokens`] = tokens;
     total += value;
     totalTokens += tokens;
+    freshTokens += fresh;
+    cachedTokens += cached;
+    outputTokens += usage?.completionTokens ?? 0;
   }
   point.total = total;
   point.tokens = totalTokens;
+  point.freshTokens = freshTokens;
+  point.cachedTokens = cachedTokens;
+  point.outputTokens = outputTokens;
   return point;
 }
 

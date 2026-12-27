@@ -4,10 +4,11 @@ import { useCountUp } from '@/hooks/use-count-up';
 import {
   getNextTheme,
   getSignedTokenDelta,
+  getTokenBreakdown,
   getTokenDeltaDirection,
   getTotalTokens,
 } from '@/lib/dashboard';
-import { formatInteger, formatUsd } from '@/lib/format';
+import { formatInteger, formatPercent, formatTokensCompact, formatUsd } from '@/lib/format';
 import { getRangeLabel } from '@/lib/usage';
 import { cn } from '@/lib/utils';
 import type { BurnHeroProps } from '@/types/dashboard';
@@ -28,6 +29,7 @@ export function BurnHero({
   const isUp = deltaDirection === 'up';
   const nextTheme = getNextTheme(theme);
   const signedDelta = getSignedTokenDelta(recentTokenDelta);
+  const breakdown = getTokenBreakdown(totals);
 
   return (
     <section className="pt-6 sm:pt-9">
@@ -59,35 +61,57 @@ export function BurnHero({
         </div>
       </div>
 
-      <div className="mt-4 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-        <span className="font-mono text-[clamp(2.65rem,10vw,9rem)] leading-[0.88] font-medium tracking-[-0.07em] text-foreground">
-          {formatInteger(animatedTokens)}
-        </span>
-        <span className="font-mono text-xs text-muted-foreground">tokens</span>
-      </div>
-      <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-xs text-muted-foreground">
-        <span className="font-medium text-foreground">{formatUsd(totals.cost)}</span>
-        <span className="h-3 w-px bg-border" aria-hidden="true" />
-        {recentTokenDelta !== null ? (
-          <span
-            className={cn(
-              'inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px]',
-              isDown
-                ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-300'
-                : isUp
-                  ? 'bg-primary/12 text-primary'
-                  : 'bg-muted text-muted-foreground',
-            )}
-          >
-            {isDown ? (
-              <ArrowDownRight size={12} aria-hidden="true" />
-            ) : (
-              <ArrowUpRight size={12} aria-hidden="true" />
-            )}
-            {signedDelta}
+      <div className="mt-4">
+        <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+          <span className="font-mono text-[clamp(2.65rem,10vw,9rem)] leading-[0.88] font-medium tracking-[-0.07em] text-foreground">
+            {formatInteger(animatedTokens)}
           </span>
-        ) : null}
-        <span>tokens last 7 days</span>
+          <span className="font-mono text-xs text-muted-foreground">tokens</span>
+        </div>
+        <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-xs text-muted-foreground">
+          <span className="font-medium text-foreground">{formatUsd(totals.cost)}</span>
+          <span className="h-3 w-px bg-border" aria-hidden="true" />
+          {recentTokenDelta !== null ? (
+            <span
+              className={cn(
+                'inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px]',
+                isDown
+                  ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-300'
+                  : isUp
+                    ? 'bg-primary/12 text-primary'
+                    : 'bg-muted text-muted-foreground',
+              )}
+            >
+              {isDown ? (
+                <ArrowDownRight size={12} aria-hidden="true" />
+              ) : (
+                <ArrowUpRight size={12} aria-hidden="true" />
+              )}
+              {signedDelta}
+            </span>
+          ) : null}
+          <span>tokens last 7 days</span>
+        </div>
+        <dl className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono">
+          {breakdown.map((item) => (
+            <div key={item.key} className="flex items-center gap-4">
+              <div className="flex items-baseline gap-1.5">
+                <dt className="text-[10px] tracking-wider text-muted-foreground uppercase">
+                  {item.label}
+                </dt>
+                <dd className="text-sm font-medium text-foreground">
+                  {formatTokensCompact(item.value)}
+                </dd>
+                <dd className="text-[10px] text-muted-foreground">
+                  {formatPercent(item.share, 0)}
+                </dd>
+              </div>
+              {item.key !== 'output' ? (
+                <span className="h-3 w-px bg-border" aria-hidden="true" />
+              ) : null}
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   );

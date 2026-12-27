@@ -3,6 +3,7 @@ import { getHeatRatio, getRangeLabel, getRhythmPeak, WEEKDAY_LABELS } from './us
 import type { ChartConfig } from '../types/chart';
 import type {
   RhythmCellRef,
+  TokenBreakdownItem,
   TokenDeltaDirection,
   TrendProviderBreakdown,
 } from '../types/dashboard';
@@ -30,6 +31,72 @@ export const DASHBOARD_ERROR_MESSAGE =
  */
 export function getTotalTokens(totals: UsageTotals): number {
   return totals.promptTokens + totals.completionTokens;
+}
+
+/**
+ * Splits token counts into input, cache, and output shares.
+ *
+ * @param freshTokens - Uncached input tokens.
+ * @param cachedTokens - Cached input tokens.
+ * @param outputTokens - Completion tokens.
+ * @returns Ordered breakdown items with shares of the combined total.
+ */
+export function buildTokenBreakdown(
+  freshTokens: number,
+  cachedTokens: number,
+  outputTokens: number,
+): TokenBreakdownItem[] {
+  const total = freshTokens + cachedTokens + outputTokens;
+  const share = (value: number): number => (total > 0 ? value / total : 0);
+  return [
+    { key: 'input', label: 'Input', value: freshTokens, share: share(freshTokens) },
+    { key: 'cache', label: 'Cache', value: cachedTokens, share: share(cachedTokens) },
+    { key: 'output', label: 'Output', value: outputTokens, share: share(outputTokens) },
+  ];
+}
+
+/**
+ * Splits window totals into input, cache, and output shares.
+ *
+ * @param totals - Aggregated usage totals.
+ * @returns Ordered breakdown items.
+ */
+export function getTokenBreakdown(totals: UsageTotals): TokenBreakdownItem[] {
+  return buildTokenBreakdown(totals.freshTokens, totals.cachedTokens, totals.completionTokens);
+}
+
+/**
+ * Splits a trend point's totals into input, cache, and output shares.
+ *
+ * @param row - Trend point under the cursor.
+ * @returns Ordered breakdown items.
+ */
+export function getTrendTokenBreakdown(row: TrendPoint): TokenBreakdownItem[] {
+  return buildTokenBreakdown(
+    Number(row.freshTokens ?? 0),
+    Number(row.cachedTokens ?? 0),
+    Number(row.outputTokens ?? 0),
+  );
+}
+
+/**
+ * Splits a model row's tokens into input, cache, and output shares.
+ *
+ * @param model - Model row to split.
+ * @returns Ordered breakdown items.
+ */
+export function getModelTokenBreakdown(model: ModelRow): TokenBreakdownItem[] {
+  return buildTokenBreakdown(model.freshTokens, model.cachedTokens, model.completionTokens);
+}
+
+/**
+ * Formats a token breakdown as a compact one-line summary.
+ *
+ * @param items - Breakdown items to format.
+ * @returns Inline summary such as `Input 1.2B · Cache 3.4B · Output 56.00M`.
+ */
+export function formatTokenBreakdown(items: TokenBreakdownItem[]): string {
+  return items.map((item) => `${item.label} ${formatTokensCompact(item.value)}`).join(' · ');
 }
 
 /**

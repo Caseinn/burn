@@ -8,7 +8,7 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { formatInteger, formatPercent, formatTokensCompact } from '@/lib/format';
-import { getFeaturedModels } from '@/lib/dashboard';
+import { formatTokenBreakdown, getFeaturedModels, getModelTokenBreakdown } from '@/lib/dashboard';
 import { getRangeLabel } from '@/lib/usage';
 import type { ModelsCardProps } from '@/types/dashboard';
 
@@ -74,7 +74,10 @@ export function ModelsCard({ view }: ModelsCardProps) {
                     </div>
                   </TableCell>
                   <TableCell className="px-1 py-2.5 text-right font-mono text-[11px] font-medium whitespace-nowrap">
-                    {formatTokensCompact(model.tokens)}
+                    <div>{formatTokensCompact(model.tokens)}</div>
+                    <div className="mt-0.5 text-[9px] font-normal text-muted-foreground">
+                      {formatTokenBreakdown(getModelTokenBreakdown(model))}
+                    </div>
                   </TableCell>
                   <TableCell className="px-1 py-2.5 text-right font-mono text-[10px] text-muted-foreground">
                     {formatPercent(model.share, 1)}
