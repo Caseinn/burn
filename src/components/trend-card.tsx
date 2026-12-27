@@ -172,7 +172,7 @@ export function TrendCard({ view, granularity, onGranularityChange }: TrendCardP
                 className={cn(
                   'h-6 px-2.5 font-mono text-[11px]',
                   granularity === option.key
-                    ? 'bg-primary text-primary-foreground hover:bg-primary hover:text-primary-foreground'
+                    ? 'bg-primary text-primary-foreground hover:bg-primary-hover hover:text-primary-foreground'
                     : 'text-muted-foreground hover:text-foreground',
                 )}
               >

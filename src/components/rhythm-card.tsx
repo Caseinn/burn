@@ -74,7 +74,7 @@ export function RhythmCard({ view }: RhythmCardProps) {
                         onMouseEnter={() => setHovered({ weekday, hour })}
                         className={cn(
                           'min-h-5 rounded-[3px] transition-[transform,border-color] duration-100',
-                          cell.tokens > 0 ? '' : 'bg-muted/60',
+                          cell.tokens > 0 ? '' : 'bg-(--heat-base)',
                           isHovered && 'scale-[1.12] border border-foreground/80',
                         )}
                         style={
@@ -97,7 +97,7 @@ export function RhythmCard({ view }: RhythmCardProps) {
                     key={percent}
                     className="h-2.5 w-3 rounded-xs"
                     style={{
-                      backgroundColor: `color-mix(in oklab, var(--chart-1) ${percent}%, transparent)`,
+                      backgroundColor: `color-mix(in oklab, var(--chart-1) ${percent}%, var(--heat-base))`,
                     }}
                   />
                 ))}

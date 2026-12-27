@@ -18,7 +18,7 @@ export function RangeFilter({ range, onRangeChange }: RangeFilterProps) {
           className={cn(
             'h-8 px-2 font-mono text-[11px] tracking-wide sm:h-6',
             range === option.key
-              ? 'bg-primary text-primary-foreground hover:bg-primary hover:text-primary-foreground'
+              ? 'bg-primary text-primary-foreground hover:bg-primary-hover hover:text-primary-foreground'
               : 'text-muted-foreground hover:text-foreground',
           )}
         >

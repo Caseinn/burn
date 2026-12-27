@@ -76,9 +76,9 @@ export function BurnHero({
               className={cn(
                 'inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px]',
                 isDown
-                  ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-300'
+                  ? 'bg-success/10 text-success'
                   : isUp
-                    ? 'bg-primary/12 text-primary'
+                    ? 'bg-destructive/10 text-destructive'
                     : 'bg-muted text-muted-foreground',
               )}
             >

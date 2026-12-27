@@ -196,7 +196,7 @@ export function getRhythmCellColor(tokens: number, maxTokens: number): string | 
   if (tokens <= 0) return undefined;
   const ratio = getHeatRatio(tokens, maxTokens);
   const alpha = 0.1 + 0.9 * Math.pow(ratio, 0.55);
-  return `color-mix(in oklab, var(--chart-1) ${Math.round(alpha * 100)}%, transparent)`;
+  return `color-mix(in oklab, var(--chart-1) ${Math.round(alpha * 100)}%, var(--heat-base))`;
 }
 
 /**
