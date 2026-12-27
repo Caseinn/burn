@@ -34,7 +34,7 @@ export function BurnHero({
   return (
     <section className="pt-6 sm:pt-9">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="space-y-0.5">
+        <div className="space-y-0.5 sm:flex-1">
           <h1 className="font-display text-base font-medium tracking-tight text-foreground">
             See Where Your AI Tokens Burn
           </h1>
@@ -42,22 +42,22 @@ export function BurnHero({
             Burn · {getRangeLabel(range)}
           </div>
         </div>
-        <div className="flex items-center gap-2">
+        <Button
+          type="button"
+          variant="ghost"
+          size="icon-sm"
+          onClick={(event) => onToggleTheme({ x: event.clientX, y: event.clientY })}
+          aria-label={`Switch to ${nextTheme} theme`}
+          className="order-2 border border-border/70 bg-card sm:order-3"
+        >
+          {theme === 'dark' ? (
+            <Sun size={15} aria-hidden="true" />
+          ) : (
+            <Moon size={15} aria-hidden="true" />
+          )}
+        </Button>
+        <div className="order-3 w-full sm:order-2 sm:w-auto">
           <RangeFilter range={range} onRangeChange={onRangeChange} />
-          <Button
-            type="button"
-            variant="ghost"
-            size="icon-sm"
-            onClick={(event) => onToggleTheme({ x: event.clientX, y: event.clientY })}
-            aria-label={`Switch to ${nextTheme} theme`}
-            className="border border-border/70 bg-card"
-          >
-            {theme === 'dark' ? (
-              <Sun size={15} aria-hidden="true" />
-            ) : (
-              <Moon size={15} aria-hidden="true" />
-            )}
-          </Button>
         </div>
       </div>
 

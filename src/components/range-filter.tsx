@@ -5,7 +5,7 @@ import type { RangeFilterProps } from '@/types/dashboard';
 
 export function RangeFilter({ range, onRangeChange }: RangeFilterProps) {
   return (
-    <div className="flex items-center rounded-lg border border-border/70 bg-background p-0.5">
+    <div className="grid w-full grid-cols-4 items-center rounded-lg border border-border/70 bg-background p-0.5 sm:flex sm:w-auto">
       {RANGE_OPTIONS.map((option) => (
         <Button
           key={option.key}
@@ -16,7 +16,7 @@ export function RangeFilter({ range, onRangeChange }: RangeFilterProps) {
           title={option.title}
           onClick={() => onRangeChange(option.key)}
           className={cn(
-            'h-6 px-2 font-mono text-[11px] tracking-wide',
+            'h-8 px-2 font-mono text-[11px] tracking-wide sm:h-6',
             range === option.key
               ? 'bg-primary text-primary-foreground hover:bg-primary hover:text-primary-foreground'
               : 'text-muted-foreground hover:text-foreground',
