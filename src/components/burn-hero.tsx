@@ -92,10 +92,10 @@ export function BurnHero({
           ) : null}
           <span>tokens last 7 days</span>
         </div>
-        <dl className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono">
+        <dl className="mt-4 grid grid-cols-3 gap-x-4 font-mono sm:mt-3 sm:flex sm:flex-wrap sm:items-center sm:gap-x-4 sm:gap-y-2">
           {breakdown.map((item) => (
             <div key={item.key} className="flex items-center gap-4">
-              <div className="flex items-baseline gap-1.5">
+              <div className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:gap-1.5">
                 <dt className="text-[10px] tracking-wider text-muted-foreground uppercase">
                   {item.label}
                 </dt>
@@ -103,11 +103,11 @@ export function BurnHero({
                   {formatTokensCompact(item.value)}
                 </dd>
                 <dd className="text-[10px] text-muted-foreground">
-                  {formatPercent(item.share, 0)}
+                  {formatPercent(item.share, 2)}
                 </dd>
               </div>
               {item.key !== 'output' ? (
-                <span className="h-3 w-px bg-border" aria-hidden="true" />
+                <span className="hidden h-3 w-px bg-border sm:block" aria-hidden="true" />
               ) : null}
             </div>
           ))}
