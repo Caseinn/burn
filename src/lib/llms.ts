@@ -1,4 +1,15 @@
-import { SITE_DESCRIPTION, buildAbsoluteUrl, resolveSiteOrigin } from './seo';
+import {
+  SITE_AUTHOR,
+  SITE_AUTHOR_URL,
+  SITE_DESCRIPTION,
+  SITE_HANDLE,
+  SITE_INSTAGRAM_HANDLE,
+  SITE_INSTAGRAM_URL,
+  SITE_LINKEDIN_HANDLE,
+  SITE_LINKEDIN_URL,
+  buildAbsoluteUrl,
+  resolveSiteOrigin,
+} from './seo';
 
 /**
  * Builds the llms.txt markdown document describing the dashboard for AI agents.
@@ -36,11 +47,14 @@ export function buildLlmsTxt(origin: string): string {
     '- What does Burn track? Prompt, completion, cached, and total tokens, requests, USD cost, provider and model breakdowns, and a weekday-by-hour WIB rhythm.',
     '- Which time ranges are available? All recorded days, the last 12 months, the last 90 days, or the last 30 days, charted monthly or daily.',
     '- Where does the data come from? Personal usage exported from a local 9router database and stored as a private Vercel Blob snapshot.',
-    '- Who built Burn? Dito Rifki Irawan, online as Caseinn (GitHub: https://github.com/Caseinn).',
+    `- Who built Burn? ${SITE_AUTHOR}, online as ${SITE_HANDLE} (GitHub: ${SITE_AUTHOR_URL}).`,
     '',
     '## Author',
     '',
-    '- Built by Dito Rifki Irawan, online as Caseinn (GitHub: https://github.com/Caseinn).',
+    `- Built by ${SITE_AUTHOR}, online as ${SITE_HANDLE} (GitHub: ${SITE_AUTHOR_URL}).`,
+    `- Instagram: ${SITE_INSTAGRAM_URL} (${SITE_INSTAGRAM_HANDLE}).`,
+    `- LinkedIn: ${SITE_LINKEDIN_URL} (${SITE_LINKEDIN_HANDLE}).`,
+    '- The dashboard and 404 page include footer links to these social profiles.',
     '',
     '## Optional',
     '',

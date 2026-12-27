@@ -125,7 +125,7 @@ The dashboard merges model rows so the same model from different providers appea
 
 ## Author
 
-Built by Dito Rifki Irawan, online as Caseinn (GitHub: https://github.com/Caseinn).
+Built by Dito Rifki Irawan, online as Caseinn (GitHub: https://github.com/Caseinn, Instagram: https://instagram.com/ditorifkii, LinkedIn: https://linkedin.com/in/ditorifki).
 
 ## Future Goals
 

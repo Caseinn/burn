@@ -21,6 +21,26 @@ export const SITE_HANDLE = 'Caseinn';
 export const SITE_AUTHOR_URL = 'https://github.com/Caseinn';
 
 /**
+ * Instagram profile URL for the author.
+ */
+export const SITE_INSTAGRAM_URL = 'https://instagram.com/ditorifkii';
+
+/**
+ * Instagram handle for the author.
+ */
+export const SITE_INSTAGRAM_HANDLE = 'ditorifkii';
+
+/**
+ * LinkedIn profile URL for the author.
+ */
+export const SITE_LINKEDIN_URL = 'https://linkedin.com/in/ditorifki';
+
+/**
+ * LinkedIn handle for the author.
+ */
+export const SITE_LINKEDIN_HANDLE = 'ditorifki';
+
+/**
  * Personal site URL for the author.
  */
 export const SITE_AUTHOR_SITE = 'https://ditorifki.my.id';
@@ -109,7 +129,7 @@ export function createSeoData(site: URL | undefined, pathname = '/'): SeoData {
       name: SITE_AUTHOR,
       alternateName: SITE_HANDLE,
       url: SITE_AUTHOR_URL,
-      sameAs: [SITE_AUTHOR_URL, SITE_AUTHOR_SITE],
+      sameAs: [SITE_AUTHOR_URL, SITE_AUTHOR_SITE, SITE_INSTAGRAM_URL, SITE_LINKEDIN_URL],
     },
     creator: {
       '@type': 'Person',

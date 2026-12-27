@@ -1,4 +1,5 @@
 ---
+import { SocialLinks } from '@/components/social-links';
 import { buttonVariants } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 
@@ -39,8 +40,9 @@ const homeLinkClass = cn(
       </div>
     </div>
 
-    <footer class="border-t border-border/60 px-6 py-3 font-mono text-[10px] text-muted-foreground sm:px-8">
-      Burn · AI Token Usage · Dito Rifki Irawan (Caseinn)
+    <footer class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-border/60 px-6 py-3 font-mono text-[10px] text-muted-foreground sm:px-8">
+      <span>Burn · AI Token Usage · Dito Rifki Irawan (Caseinn)</span>
+      <SocialLinks />
     </footer>
   </section>
 </main>
