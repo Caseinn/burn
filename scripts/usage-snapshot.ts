@@ -30,6 +30,7 @@ const LABEL_OVERRIDES: Record<string, string> = {
   openrouter: 'OpenRouter',
   opencode: 'OpenCode',
   sumopod: 'SumoPod',
+  'vercel-ai-gateway': 'Vercel AI Gateway',
 };
 
 function slugify(value: string): string {
