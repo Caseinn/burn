@@ -11,6 +11,7 @@ import type {
   UsageTotals,
   TrendPoint,
 } from '@/types/usage';
+import { getProviderLabel } from './provider-labels';
 
 /**
  * Color tokens assigned to providers in spend order.
@@ -265,7 +266,7 @@ export function buildProviderRows(
     .map(([id, usage]) => ({
       ...usage,
       id,
-      label: labelById.get(id) ?? id,
+      label: labelById.get(id) ?? getProviderLabel(id),
       share: totalCost > 0 ? usage.cost / totalCost : 0,
       color: getProviderColor(id, snapshot.providers),
     }))
@@ -336,7 +337,7 @@ export function buildModelRows(
       const topProvider = rankedProviders[0]?.[0] ?? row.provider;
       const providerLabel = rankedProviders
         .slice(0, 2)
-        .map(([id]) => labelById.get(id) ?? id)
+        .map(([id]) => labelById.get(id) ?? getProviderLabel(id))
         .join(' · ');
       const tokens = row.promptTokens + row.completionTokens;
       return {

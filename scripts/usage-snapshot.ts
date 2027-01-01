@@ -1,6 +1,7 @@
 import { Database } from 'bun:sqlite';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
+import { getProviderLabel, PROVIDER_LABEL_OVERRIDES } from '../src/lib/provider-labels';
 import type {
   ModelUsage,
   ProviderUsage,
@@ -23,15 +24,6 @@ type ConnectionRow = { id: string; provider: string; name: string | null };
 type NodeRow = { id: string; name: string | null };
 
 const WIB_OFFSET_MS = 7 * 60 * 60 * 1000;
-
-const LABEL_OVERRIDES: Record<string, string> = {
-  commandcode: 'CommandCode',
-  cline: 'Cline',
-  openrouter: 'OpenRouter',
-  opencode: 'OpenCode',
-  sumopod: 'SumoPod',
-  'vercel-ai-gateway': 'Vercel AI Gateway',
-};
 
 function slugify(value: string): string {
   return value
@@ -137,7 +129,7 @@ function resolveProviderLabels(db: Database): {
     labels[key] = name;
   }
 
-  for (const [raw, label] of Object.entries(LABEL_OVERRIDES)) {
+  for (const [raw, label] of Object.entries(PROVIDER_LABEL_OVERRIDES)) {
     keyByRaw.set(raw, raw);
     labels[raw] = label;
   }
@@ -147,7 +139,7 @@ function resolveProviderLabels(db: Database): {
     const mapped = keyByRaw.get(raw);
     if (mapped) return mapped;
     const key = slugify(raw) || 'unknown';
-    if (!labels[key]) labels[key] = key === 'unknown' ? 'Unknown' : key;
+    if (!labels[key]) labels[key] = getProviderLabel(key);
     return key;
   };
 

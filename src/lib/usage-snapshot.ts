@@ -8,6 +8,7 @@ import type {
   RangeKey,
   UsageSnapshot,
 } from '../types/usage';
+import { getProviderLabel } from './provider-labels';
 import { getDashboardView } from './usage';
 
 const DEFAULT_PATHNAME = 'usage.json';
@@ -28,6 +29,16 @@ type ViewCache = {
   generatedAt: string;
   view: DashboardView;
 };
+
+function sanitizeProviderLabels(snapshot: UsageSnapshot): UsageSnapshot {
+  return {
+    ...snapshot,
+    providers: snapshot.providers.map((provider) => ({
+      ...provider,
+      label: getProviderLabel(provider.id, provider.label),
+    })),
+  };
+}
 
 let snapshotCache: SnapshotCache | null = null;
 const viewCache = new Map<string, ViewCache>();
@@ -54,11 +65,12 @@ async function readSnapshot(): Promise<UsageSnapshot> {
     throw new Error('Usage snapshot is invalid');
   }
 
-  if (!snapshotCache || snapshotCache.snapshot.meta.generatedAt !== parsed.meta.generatedAt) {
+  const snapshot = sanitizeProviderLabels(parsed);
+  if (!snapshotCache || snapshotCache.snapshot.meta.generatedAt !== snapshot.meta.generatedAt) {
     viewCache.clear();
   }
-  snapshotCache = { snapshot: parsed, expiresAt: now + SNAPSHOT_TTL_MS };
-  return parsed;
+  snapshotCache = { snapshot, expiresAt: now + SNAPSHOT_TTL_MS };
+  return snapshot;
 }
 
 function getCachedView(
