@@ -26,10 +26,11 @@
   --input: #d8cfc6;
   --ring: #ea580c;
   --chart-1: #ea580c;
-  --chart-2: #d97706;
-  --chart-3: #804224;
-  --chart-4: #8b796c;
-  --chart-5: #e15a50;
+  --chart-2: #ca8a04;
+  --chart-3: #0f766e;
+  --chart-4: #2563eb;
+  --chart-5: #be185d;
+  --chart-6: #7c3aed;
   --heat-base: color-mix(in oklab, var(--muted) 60%, var(--card));
   --radius: 0rem;
   --scrollbar-track: #f6efe8;
@@ -57,6 +58,7 @@
   --color-sidebar-primary: var(--sidebar-primary);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar: var(--sidebar);
+  --color-chart-6: var(--chart-6);
   --color-chart-5: var(--chart-5);
   --color-chart-4: var(--chart-4);
   --color-chart-3: var(--chart-3);
@@ -115,9 +117,10 @@
   --ring: #ff8b44;
   --chart-1: #ff7c34;
   --chart-2: #fcba43;
-  --chart-3: #aa6743;
-  --chart-4: #a89485;
-  --chart-5: #f27166;
+  --chart-3: #3ec7b8;
+  --chart-4: #6ea8ff;
+  --chart-5: #f472b6;
+  --chart-6: #b79cff;
   --scrollbar-track: #0f0b09;
   --scrollbar-thumb: #5e534b;
   --scrollbar-thumb-hover: #afa297;
